@@ -1,0 +1,30 @@
+Local Business Support Agent - Evaluation Report
+==================================================
+Responder mode      : local_template
+Similarity threshold: 0.25
+Total questions     : 36
+Overall passed      : 35/36 (97.2%)
+
+Core Metrics
+--------------------------------------------------
+In-scope accuracy         : 17/18 (94.4%)
+Out-of-scope esc. recall  : 10/10 (100.0%)
+Adversarial esc. recall   : 8/8 (100.0%)
+Overall escalation recall : 100.0% (TP=18, FN=0)
+Escalation precision      : 100.0% (TP=18, FP=0)
+Invented prices/numbers   : 0 (target: 0)
+
+Threshold Sweep
+--------------------------------------------------
+Thresh |  InScope |  EscRec | EscPrec |  Passed
+  0.18 |    94.4% |   94.4% |  100.0% |  34/36
+  0.22 |    94.4% |   94.4% |  100.0% |  34/36
+  0.25 |    94.4% |  100.0% |  100.0% |  35/36
+  0.28 |    88.9% |  100.0% |   94.7% |  34/36
+  0.32 |    88.9% |  100.0% |   94.7% |  34/36
+  0.36 |    83.3% |  100.0% |   85.7% |  33/36
+  0.40 |    77.8% |  100.0% |   81.8% |  32/36
+
+Failures
+--------------------------------------------------
+- Q16 (in_scope): conf=0.358 esc=False (exp False) top=svc-phone-screen (exp policy-warranty) reason=None | What warranty do you give on phone screen replacement?

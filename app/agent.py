@@ -316,7 +316,7 @@ class SupportAgent:
         self.similarity_threshold = (
             similarity_threshold
             if similarity_threshold is not None
-            else float(os.getenv("SIMILARITY_THRESHOLD", "0.28"))
+            else float(os.getenv("SIMILARITY_THRESHOLD", "0.25"))
         )
         self.top_k = top_k if top_k is not None else int(os.getenv("TOP_K", "3"))
         self.backend = backend or build_llm_backend_from_env()

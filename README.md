@@ -9,7 +9,21 @@ A grounded AI customer support agent built around a **sample local business prof
 - Single-file YAML knowledge base (`profile/business.yaml`) — **added**
 - Hybrid TF-IDF (`word` + `char_wb`) + keyword-overlap retriever (`app/retrieval.py`) for English, Roman Nepali, and Devanagari — **added**
 - Pre-LLM scope/adversarial filter, grounded responder (`local_template` default, optional Ollama/OpenAI), and numeric post-check guard (`app/agent.py`, `app/main.py`) — **added**
-- 36-question evaluation suite and React + Vite chat UI
+- 36-question evaluation suite (`tests/questions.jsonl`, `eval/run_eval.py`) with saved JSON/TXT reports — **added**
+- React + Vite chat UI (coming next)
+
+## Evaluation summary (36 labeled questions, threshold `0.25`)
+
+| Metric | Score |
+| --- | --- |
+| Overall passed | 35/36 (97.2%) |
+| In-scope accuracy | 17/18 (94.4%) |
+| Out-of-scope escalation recall | 10/10 (100.0%) |
+| Adversarial escalation recall | 8/8 (100.0%) |
+| Escalation precision | 100.0% (TP=18, FP=0) |
+| Invented prices / numbers | **0** (target: 0) |
+
+The single strict miss (`Q16`: "What warranty do you give on phone screen replacement?") returned `svc-phone-screen` (which does mention the 30-day warranty) instead of `policy-warranty`. Full results live in `eval/results.json` and `eval/results.txt`.
 
 ## API endpoints
 
