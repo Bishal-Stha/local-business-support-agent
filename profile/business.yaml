@@ -1,0 +1,356 @@
+# SAMPLE BUSINESS PROFILE — demonstration data only.
+# Contact numbers, address, and prices are fictional placeholders.
+# Updating any price or policy here updates agent replies immediately
+# (call POST /reload-profile if the API server is already running).
+
+business:
+  name: "Sample Itahari Tech Repair & Print Hub"
+  is_sample: true
+  tagline: "Phone & laptop repair, document printing, and passport photos (Sample Demo)"
+  city: "Itahari, Sunsari, Nepal (Sample Location)"
+  address: "Sample Main Chowk, Ward 6, Near Demo Clock Tower, Itahari"
+  landmark: "Opposite Demo Park Gate (placeholder address)"
+  whatsapp_number: "9779800000000"
+  email: "demo@example.invalid"
+  note: "Fictional sample business profile created for portfolio demonstration."
+
+hours:
+  schedule: "Sunday to Friday: 8:00 AM - 7:30 PM; Saturday: 10:00 AM - 4:00 PM"
+  closed_on: "Major national public holidays"
+  lunch_break: "No closure during lunch break; staff rotate continuously"
+  keywords:
+    - hours
+    - open
+    - opening
+    - close
+    - closing
+    - timing
+    - schedule
+    - saturday
+    - sunday
+    - holiday
+    - khulcha
+    - banda
+    - samaya
+    - kati baje
+    - समय
+    - खुल्छ
+    - बन्द
+    - शनिबार
+
+payment_methods:
+  accepted:
+    - "Cash (NPR)"
+    - "eSewa (sample merchant ID)"
+    - "Khalti (sample merchant ID)"
+    - "Fonepay QR"
+    - "Bank transfer (for orders above NPR 2,000)"
+  notes: "50% advance is requested for ordered spare parts above NPR 2,500. Official printed receipt provided for every payment."
+  keywords:
+    - pay
+    - payment
+    - esewa
+    - khalti
+    - fonepay
+    - qr
+    - cash
+    - card
+    - bank
+    - advance
+    - receipt
+    - tirne
+    - bhuktani
+    - भुक्तानी
+    - इसेवा
+    - खल्ती
+    - नगद
+
+turnaround:
+  summary: "Printing, lamination, and passport photos are ready in 10 to 20 minutes. Common phone screen/battery swaps take 1 to 3 hours. Laptop repairs and OS installs usually take 4 to 24 hours depending on parts availability."
+  express: "Express 30-minute priority print queue is available for small jobs under 50 pages at standard rates when machines are free."
+  keywords:
+    - turnaround
+    - time
+    - how long
+    - ready
+    - duration
+    - wait
+    - same day
+    - kati samaya
+    - kati ber
+    - kati time
+    - कहिले
+    - कति समय
+    - छिटो
+
+warranty:
+  summary: "Phone screen and battery replacements include a 30-day parts-and-labor warranty against manufacturing defects. Laptop hardware repairs carry a 60-day service warranty. Software/OS installs include 7 days of free follow-up tuning."
+  exclusions: "Warranty does not cover physical drops, cracked glass after pickup, water damage, or unauthorized third-party opening."
+  keywords:
+    - warranty
+    - guarantee
+    - defect
+    - cover
+    - policy
+    - days
+    - वारेन्टी
+    - ग्यारेन्टी
+
+services:
+  - id: svc-bw-print
+    name: "Black & White A4 Printing / Photocopy"
+    price_npr: 5
+    unit: "per single-sided page"
+    turnaround: "Same day (5-15 minutes)"
+    details: "Laser B&W A4 printing or photocopy on 75 GSM paper. Double-sided B&W A4 costs NPR 8 per sheet."
+    extra_prices:
+      - label: "double-sided B&W A4"
+        price_npr: 8
+        unit: "per sheet"
+    keywords:
+      - print
+      - printing
+      - black and white
+      - bw
+      - b&w
+      - photocopy
+      - xerox
+      - copy
+      - a4
+      - page
+      - प्रिन्ट
+      - फोटोकपी
+      - कति पर्छ
+
+  - id: svc-color-print
+    name: "Color A4 Printing"
+    price_npr: 25
+    unit: "per single-sided page"
+    turnaround: "Same day (5-15 minutes)"
+    details: "High-resolution inkjet or laser color A4 printing on 100 GSM matte paper."
+    keywords:
+      - color
+      - colour
+      - color print
+      - रंगिन
+      - कलर प्रिन्ट
+      - a4
+
+  - id: svc-passport-photo
+    name: "Passport Size Photos (Set of 8)"
+    price_npr: 150
+    unit: "per set of 8 glossy copies"
+    turnaround: "10-15 minutes"
+    details: "Includes quick capture, white/blue background adjustment, and 8 printed glossy copies plus optional digital copy via email."
+    keywords:
+      - passport
+      - photo
+      - photos
+      - pp photo
+      - id photo
+      - picture
+      - फोटो
+      - पासपोर्ट
+
+  - id: svc-lamination
+    name: "Document Lamination (A4)"
+    price_npr: 60
+    unit: "per A4 sheet"
+    turnaround: "5-10 minutes"
+    details: "Heat lamination using 125-micron pouch. ID card size lamination costs NPR 30 per card."
+    extra_prices:
+      - label: "ID card lamination"
+        price_npr: 30
+        unit: "per card"
+    keywords:
+      - lamination
+      - laminate
+      - pouch
+      - citizenship
+      - id card
+      - लेमिनेसन
+
+  - id: svc-spiral-binding
+    name: "Spiral Binding"
+    price_npr: 80
+    unit: "per document (up to 120 pages)"
+    turnaround: "10-15 minutes"
+    details: "Includes clear front cover, card back cover, and plastic spiral coil binding for reports and thesis drafts."
+    keywords:
+      - binding
+      - spiral
+      - thesis
+      - report
+      - book
+      - बाइन्डिङ
+
+  - id: svc-phone-screen
+    name: "Android Phone Screen Replacement (Labor + Standard Panel)"
+    price_npr: 2800
+    unit: "starting price (common Android models)"
+    turnaround: "1-3 hours"
+    details: "Standard LCD/OLED assembly replacement for common Samsung A-series, Redmi, and Realme models. Exact parts cost depends on model; includes 30-day warranty."
+    keywords:
+      - phone screen
+      - mobile screen
+      - display
+      - broken screen
+      - cracked screen
+      - lcd
+      - touch
+      - mobile
+      - phone repair
+      - स्क्रिन
+      - डिस्प्ले
+      - मोबाइल
+
+  - id: svc-phone-battery
+    name: "Smartphone Battery Replacement"
+    price_npr: 1400
+    unit: "starting price (common Android models)"
+    turnaround: "1-2 hours"
+    details: "Replacement battery installation with basic charging port cleaning and 30-day warranty."
+    keywords:
+      - battery
+      - phone battery
+      - mobile battery
+      - charging
+      - drain
+      - ब्याट्री
+
+  - id: svc-charging-port
+    name: "Phone Charging Port Repair"
+    price_npr: 950
+    unit: "per repair"
+    turnaround: "1-3 hours"
+    details: "Cleaning, resoldering, or Type-C/Micro-USB charging flex replacement with basic voltage test."
+    keywords:
+      - charging port
+      - port
+      - charger
+      - type-c
+      - usb
+      - not charging
+      - चार्ज
+
+  - id: svc-laptop-os
+    name: "Laptop OS Install & Basic Setup"
+    price_npr: 800
+    unit: "per laptop"
+    turnaround: "3-6 hours"
+    details: "Clean Windows or Linux installation, hardware drivers, browser/office essentials, and basic data backup guidance. Does not include paid license keys."
+    keywords:
+      - laptop
+      - os
+      - windows
+      - linux
+      - format
+      - install
+      - setup
+      - software
+      - ल्यापटप
+      - विन्डोज
+
+  - id: svc-laptop-ssd
+    name: "Laptop SSD Upgrade (256GB NVMe/SATA + Cloning)"
+    price_npr: 4500
+    unit: "starting package"
+    turnaround: "4-8 hours"
+    details: "Includes a 256GB SSD, installation, and OS migration/cloning from the existing drive. 60-day service warranty."
+    keywords:
+      - ssd
+      - upgrade
+      - slow laptop
+      - storage
+      - hard disk
+      - 256gb
+      - हार्ड डिस्क
+      - एसएसडी
+
+  - id: svc-laptop-cleaning
+    name: "Laptop Thermal Paste & Dust Cleaning"
+    price_npr: 1200
+    unit: "per laptop"
+    turnaround: "2-4 hours"
+    details: "Internal fan cleaning, vent dust removal, and fresh thermal paste application to reduce overheating."
+    keywords:
+      - thermal paste
+      - cleaning
+      - overheating
+      - fan
+      - heat
+      - dust
+      - सफा
+      - तातो
+
+  - id: svc-data-recovery
+    name: "Basic Deleted File Recovery (USB / SD Card / Healthy Drive)"
+    price_npr: 1500
+    unit: "per diagnostic & recovery attempt"
+    turnaround: "1-2 days"
+    details: "Software-level recovery for accidentally deleted files from healthy USB drives, SD cards, or partitions. Physically damaged drives require specialist escalation."
+    keywords:
+      - data recovery
+      - recovery
+      - deleted
+      - usb
+      - sd card
+      - pen drive
+      - files
+      - डाटा रिकभरी
+
+faqs:
+  - id: faq-location
+    question: "Where is the shop located and how do I reach you?"
+    answer: "Sample Itahari Tech Repair & Print Hub is located at Sample Main Chowk, Ward 6, Near Demo Clock Tower, Itahari (opposite Demo Park Gate). Note: this is a fictional placeholder address for demonstration."
+    keywords:
+      - location
+      - address
+      - where
+      - directions
+      - map
+      - place
+      - chowk
+      - kata
+      - kaha
+      - कहाँ
+      - ठेगाना
+      - इटहरी
+
+  - id: faq-diagnosis-fee
+    question: "Do you charge for checking a broken phone or laptop?"
+    answer: "Basic walk-in inspection is NPR 200. This inspection fee is waived if you proceed with the repair at our shop."
+    keywords:
+      - diagnosis
+      - diagnostic
+      - check
+      - inspection
+      - inspect
+      - fee
+      - free check
+      - जाँच
+
+  - id: faq-bring-files
+    question: "How can I send documents for printing?"
+    answer: "Bring files on a USB drive or share them via WhatsApp or email before arriving. PDF files print fastest with preserved formatting."
+    keywords:
+      - send files
+      - document
+      - pdf
+      - whatsapp print
+      - email print
+      - usb
+      - file
+      - कागजात
+
+  - id: faq-walk-in
+    question: "Do I need an appointment?"
+    answer: "No appointment is needed. Walk-ins are welcome during open hours, and printing jobs are served in queue order."
+    keywords:
+      - appointment
+      - booking
+      - book
+      - walk-in
+      - walk in
+      - reserve
+      - एपोइन्टमेन्ट
