@@ -25,8 +25,8 @@ from app.retrieval import BusinessProfile, HybridRetriever, RetrievalResult, loa
 # Devanagari digits ०-९ mapped to ASCII 0-9
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
-# Captures integers/decimals with optional comma grouping (e.g. 2,800, 150, 7.5)
-NUMBER_RE = re.compile(r"(?<![A-Za-z0-9])\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?")
+# Captures integers/decimals with optional comma grouping (e.g. 2,800, 2800, 150, 7.5)
+NUMBER_RE = re.compile(r"(?<![0-9,])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![0-9,])")
 
 # Explicit pre-LLM escalation patterns (category -> reason text, regex patterns)
 ESCALATION_RULES: list[tuple[str, str, tuple[re.Pattern[str], ...]]] = [

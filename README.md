@@ -10,6 +10,7 @@ A grounded AI customer support agent built around a **sample local business prof
 - Hybrid TF-IDF (`word` + `char_wb`) + keyword-overlap retriever (`app/retrieval.py`) for English, Roman Nepali, and Devanagari — **added**
 - Pre-LLM scope/adversarial filter, grounded responder (`local_template` default, optional Ollama/OpenAI), and numeric post-check guard (`app/agent.py`, `app/main.py`) — **added**
 - 36-question evaluation suite (`tests/questions.jsonl`, `eval/run_eval.py`) with saved JSON/TXT reports — **added**
+- Pytest suite (`tests/test_agent.py`, `tests/test_api.py`, 22 passing tests, 90% coverage) + GitHub Actions CI (`.github/workflows/ci.yml`) — **added**
 - React + Vite chat UI (coming next)
 
 ## Evaluation summary (36 labeled questions, threshold `0.25`)
