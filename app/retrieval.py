@@ -6,15 +6,14 @@ word n-grams combined with Unicode character n-grams (`char_wb`).
 
 from __future__ import annotations
 
+import math
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import yaml
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 
 TOKEN_RE = re.compile(r"[\w\u0900-\u097F]+", re.UNICODE)
 
@@ -246,6 +245,83 @@ def load_business_profile(profile_path: str | Path) -> BusinessProfile:
     )
 
 
+_WORD_TOKEN_RE = re.compile(r"[\w\u0900-\u097F]{2,}", re.UNICODE)
+
+
+def _word_ngrams(text: str, min_n: int = 1, max_n: int = 2) -> list[str]:
+    tokens = _WORD_TOKEN_RE.findall(text)
+    if min_n == 1 and max_n == 1:
+        return tokens
+    ngrams: list[str] = list(tokens) if min_n <= 1 else []
+    n_tok = len(tokens)
+    for n in range(max(2, min_n), max_n + 1):
+        for i in range(n_tok - n + 1):
+            ngrams.append(" ".join(tokens[i : i + n]))
+    return ngrams
+
+
+def _char_wb_ngrams(text: str, min_n: int = 3, max_n: int = 5) -> list[str]:
+    ngrams: list[str] = []
+    for word in text.split():
+        padded = f" {word} "
+        w_len = len(padded)
+        for n in range(min_n, max_n + 1):
+            if w_len >= n:
+                for i in range(w_len - n + 1):
+                    ngrams.append(padded[i : i + n])
+    return ngrams
+
+
+class _PureTfidfIndex:
+    """Pure-Python sublinear TF-IDF + L2-normalized cosine similarity index."""
+
+    def __init__(self, corpus: list[str], analyzer: Any) -> None:
+        self._analyzer = analyzer
+        n_docs = len(corpus)
+        doc_counts: list[Counter[str]] = [Counter(analyzer(doc)) for doc in corpus]
+        df: Counter[str] = Counter()
+        for counts in doc_counts:
+            df.update(counts.keys())
+
+        self._idf: dict[str, float] = {
+            term: math.log((1.0 + n_docs) / (1.0 + freq)) + 1.0
+            for term, freq in df.items()
+        }
+        self._doc_vecs: list[dict[str, float]] = [
+            self._vectorize(counts) for counts in doc_counts
+        ]
+
+    def _vectorize(self, counts: Counter[str]) -> dict[str, float]:
+        vec: dict[str, float] = {}
+        norm_sq = 0.0
+        for term, cnt in counts.items():
+            idf = self._idf.get(term)
+            if idf is None or cnt <= 0:
+                continue
+            w = (1.0 + math.log(cnt)) * idf
+            vec[term] = w
+            norm_sq += w * w
+        if norm_sq > 0.0:
+            inv_norm = 1.0 / math.sqrt(norm_sq)
+            for term in vec:
+                vec[term] *= inv_norm
+        return vec
+
+    def similarities(self, query: str) -> list[float]:
+        q_vec = self._vectorize(Counter(self._analyzer(query)))
+        if not q_vec:
+            return [0.0] * len(self._doc_vecs)
+        sims: list[float] = []
+        for d_vec in self._doc_vecs:
+            sim = 0.0
+            for term, q_w in q_vec.items():
+                d_w = d_vec.get(term)
+                if d_w is not None:
+                    sim += q_w * d_w
+            sims.append(sim)
+        return sims
+
+
 class HybridRetriever:
     """Hybrid word TF-IDF + char_wb TF-IDF + keyword/token overlap retriever."""
 
@@ -255,29 +331,16 @@ class HybridRetriever:
         self.entries = entries
         corpus = [e.search_text for e in entries]
 
-        self._word_vectorizer = TfidfVectorizer(
-            ngram_range=(1, 2),
-            token_pattern=r"(?u)[\w\u0900-\u097F]{2,}",
-            sublinear_tf=True,
-        )
-        self._char_vectorizer = TfidfVectorizer(
-            analyzer="char_wb",
-            ngram_range=(3, 5),
-            sublinear_tf=True,
-        )
-        self._word_matrix = self._word_vectorizer.fit_transform(corpus)
-        self._char_matrix = self._char_vectorizer.fit_transform(corpus)
+        self._word_index = _PureTfidfIndex(corpus, lambda t: _word_ngrams(t, 1, 2))
+        self._char_index = _PureTfidfIndex(corpus, lambda t: _char_wb_ngrams(t, 3, 5))
 
     def retrieve(self, query: str, top_k: int = 3) -> list[RetrievalResult]:
         cleaned = _normalize_text(query)
         if not cleaned:
             return []
 
-        q_word = self._word_vectorizer.transform([cleaned])
-        q_char = self._char_vectorizer.transform([cleaned])
-
-        word_sims = cosine_similarity(q_word, self._word_matrix).ravel()
-        char_sims = cosine_similarity(q_char, self._char_matrix).ravel()
+        word_sims = self._word_index.similarities(cleaned)
+        char_sims = self._char_index.similarities(cleaned)
 
         q_tokens = _tokenize(cleaned)
         # Filter ultra-generic query tokens when measuring keyword recall
