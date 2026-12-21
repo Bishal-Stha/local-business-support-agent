@@ -2,6 +2,8 @@
 
 A grounded customer support assistant for a local shop, built to **never invent prices or policies** and to hand tricky conversations straight to WhatsApp.
 
+**Live Demo:** https://local-business-support-agent.vercel.app
+
 > **Sample demo profile:** All shop details, services, NPR prices, address, and the WhatsApp number (`9779800000000`) in this repository belong to a fictional business — **"Sample Itahari Tech Repair & Print Hub"** — created for demonstration only.
 
 ## How it works
