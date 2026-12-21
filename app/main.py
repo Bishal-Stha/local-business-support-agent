@@ -11,7 +11,7 @@ import logging
 import os
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -20,7 +20,11 @@ from app.agent import SupportAgent, build_whatsapp_link
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("support_agent")
 
-PROFILE_PATH = Path(os.getenv("PROFILE_PATH", "profile/business.yaml"))
+_DEFAULT_PROFILE_PATH = Path(__file__).resolve().parent.parent / "profile" / "business.yaml"
+_env_profile = os.getenv("PROFILE_PATH")
+PROFILE_PATH = Path(_env_profile) if _env_profile else (
+    Path("profile/business.yaml") if Path("profile/business.yaml").exists() else _DEFAULT_PROFILE_PATH
+)
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
@@ -70,7 +74,10 @@ class ChatResponse(BaseModel):
     is_sample: bool
 
 
-@app.get("/health")
+router = APIRouter()
+
+
+@router.get("/health")
 def health() -> dict[str, object]:
     return {
         "status": "ok",
@@ -82,7 +89,7 @@ def health() -> dict[str, object]:
     }
 
 
-@app.get("/business")
+@router.get("/business")
 def get_business() -> dict[str, object]:
     p = agent.profile
     services = [
@@ -117,7 +124,7 @@ def get_business() -> dict[str, object]:
     }
 
 
-@app.post("/chat", response_model=ChatResponse)
+@router.post("/chat", response_model=ChatResponse)
 def chat(payload: ChatRequest) -> ChatResponse:
     res = agent.answer(payload.message)
     # Minimal privacy-safe log: outcome metadata only, never message text or PII
@@ -142,7 +149,7 @@ def chat(payload: ChatRequest) -> ChatResponse:
     )
 
 
-@app.post("/reload-profile")
+@router.post("/reload-profile")
 def reload_profile() -> dict[str, object]:
     count = agent.reload_profile()
     logger.info("profile_reloaded entries=%d", count)
@@ -151,3 +158,7 @@ def reload_profile() -> dict[str, object]:
         "business": agent.profile.name,
         "entries_loaded": count,
     }
+
+
+app.include_router(router)
+app.include_router(router, prefix="/api")
