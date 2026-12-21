@@ -18,8 +18,6 @@ from pathlib import Path
 from typing import Callable, Protocol
 from urllib.parse import quote
 
-import httpx
-
 from app.retrieval import BusinessProfile, HybridRetriever, RetrievalResult, load_business_profile
 
 # Devanagari digits ०-९ mapped to ASCII 0-9
@@ -226,6 +224,8 @@ class OllamaBackend:
                 {"role": "user", "content": f"Context:\n{context}\n\nCustomer question: {query}"},
             ],
         }
+        import httpx
+
         with httpx.Client(timeout=self.timeout) as client:
             resp = client.post(f"{self.base_url}/api/chat", json=payload)
             resp.raise_for_status()
@@ -260,6 +260,8 @@ class OpenAICompatibleBackend:
                 {"role": "user", "content": f"Context:\n{context}\n\nCustomer question: {query}"},
             ],
         }
+        import httpx
+
         with httpx.Client(timeout=self.timeout) as client:
             resp = client.post(f"{self.base_url}/v1/chat/completions", json=payload, headers=headers)
             resp.raise_for_status()
